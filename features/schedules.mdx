@@ -1,0 +1,142 @@
+---
+title: 'Schedules'
+description: 'Create and manage class schedules by linking professors and classrooms to specific time slots, with data persisted in a local SQLite database.'
+keywords: ['schedules', 'horarios', 'timetable', 'academic management', 'sqlite']
+---
+
+The **Schedules** module lets you build the institution's timetable by combining professors, classrooms, and time ranges into named schedule entries. Each entry specifies whether the session is theoretical or practical, who teaches it, and where it takes place. Schedule data is stored in a local SQLite database (`horarios.db`) so it persists between application sessions.
+
+## Data model
+
+Each schedule entry contains the following fields:
+
+```csharp
+public class FilaHorario
+{
+    public string Clave { get; set; }        // Schedule ID (e.g. H001)
+    public string Tipo { get; set; }         // Type: Teórica, Práctica
+    public string RangoHorario { get; set; } // Time range (e.g. 08:00 - 10:00)
+    public string IDProfesor { get; set; }   // Professor ID reference
+    public string IDAula { get; set; }       // Classroom ID reference
+}
+```
+
+| Field | Description |
+|---|---|
+| **Clave** | Unique identifier for the schedule entry (e.g. `H001`, `H002`). |
+| **Tipo** | Session type — either `Teórica` or `Práctica`. See [Schedule types](#schedule-types) below. |
+| **RangoHorario** | Time range in 24-hour format (e.g. `08:00 - 10:00`, `11:00 - 13:00`). |
+| **IDProfesor** | The **Clave** of the professor assigned to this session, as defined in the [Professors](/features/professors) module. |
+| **IDAula** | The **ID** of the classroom assigned to this session, as defined in the [Classrooms](/features/classrooms) module. |
+
+## Schedule types
+
+<CardGroup cols={2}>
+  <Card title="Teórica" icon="book-open">
+    A lecture-based session held in a standard classroom or lecture hall. Use this type for sessions focused on concepts, discussion, and theory.
+  </Card>
+  <Card title="Práctica" icon="flask">
+    A hands-on session held in a laboratory or workshop. Use this type for sessions focused on experimentation, coding, or lab exercises.
+  </Card>
+</CardGroup>
+
+## Time ranges
+
+Time ranges follow the format `HH:MM - HH:MM` using the 24-hour clock. Enter the start time and end time separated by a space-dash-space (` - `). For example:
+
+- `08:00 - 10:00` — an early morning two-hour block
+- `11:00 - 13:00` — a mid-morning two-hour block
+- `14:00 - 16:00` — an afternoon block
+
+<Note>
+  The application does not currently enforce conflict detection for overlapping time ranges in the same classroom or for the same professor. Verify manually that a professor or room is not already assigned to another schedule entry in the same time slot.
+</Note>
+
+## Linking professors and classrooms
+
+The **IDProfesor** and **IDAula** fields are foreign-key references to records in other modules:
+
+- **IDProfesor** must match the **Clave** of an existing professor in the [Professors](/features/professors) module.
+- **IDAula** must match the **ID** of an existing classroom in the [Classrooms](/features/classrooms) module.
+
+<Tip>
+  Before adding schedules, make sure all professors and classrooms are already entered. This avoids entering IDs that do not correspond to any existing record.
+</Tip>
+
+## SQLite persistence
+
+Schedule data is stored in `horarios.db`, a SQLite database file bundled with the application. The file is copied to the output directory with the `PreserveNewest` policy, meaning your data is retained across builds during development.
+
+The application uses the following NuGet packages to interact with the database:
+
+| Package | Version |
+|---|---|
+| `SQLitePCLRaw.core` | 3.0.2 |
+| `System.Data.SQLite.EF6` | 2.0.3 |
+
+<Warning>
+  Do not delete or manually edit `horarios.db` while the application is running. Doing so may corrupt the schedule data or cause the application to crash.
+</Warning>
+
+## Adding a schedule
+
+<Steps>
+  <Step title="Open the Schedules module">
+    Navigate to the **Horarios** section from the main menu.
+  </Step>
+  <Step title="Click Agregar">
+    Click **Agregar** in the toolbar. The **Agregar Horario** window opens.
+  </Step>
+  <Step title="Fill in the fields">
+    Enter a unique **Clave**, select the **Tipo** (`Teórica` or `Práctica`), enter the **RangoHorario**, and provide the **IDProfesor** and **IDAula** references.
+  </Step>
+  <Step title="Save the record">
+    Confirm the form. The new schedule entry appears in the data table and is written to `horarios.db`.
+  </Step>
+</Steps>
+
+## Editing a schedule
+
+<Steps>
+  <Step title="Select a row">
+    Click the schedule entry you want to update in the data table.
+  </Step>
+  <Step title="Click Editar">
+    Click **Editar** in the toolbar. The **Agregar Horario** window opens pre-filled with the selected entry's data.
+  </Step>
+  <Step title="Make your changes">
+    Update any fields — for example, reassign the classroom or adjust the time range.
+  </Step>
+  <Step title="Save">
+    Confirm the form to apply the changes.
+  </Step>
+</Steps>
+
+<Warning>
+  If no schedule entry is selected when you click **Editar**, the application displays the message: **Selecciona un horario para editar.** Select a row first and then try again.
+</Warning>
+
+## Deleting a schedule
+
+<Steps>
+  <Step title="Select a row">
+    Click the schedule entry you want to remove.
+  </Step>
+  <Step title="Click Eliminar">
+    Click **Eliminar** in the toolbar.
+  </Step>
+  <Step title="Confirm the deletion">
+    A dialog asks: **¿Eliminar este horario?** Click **Sí** to confirm or **No** to cancel.
+  </Step>
+</Steps>
+
+<Warning>
+  Deleting a schedule entry is permanent and removes the record from `horarios.db`. This action cannot be undone.
+</Warning>
+
+## Sample records
+
+| Clave | Tipo | RangoHorario | IDProfesor | IDAula |
+|---|---|---|---|---|
+| H001 | Teórica | 08:00 - 10:00 | P105 | A1 |
+| H002 | Práctica | 11:00 - 13:00 | P202 | L5 |

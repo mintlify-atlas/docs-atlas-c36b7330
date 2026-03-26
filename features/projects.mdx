@@ -1,0 +1,87 @@
+---
+title: "Projects"
+description: "Track and manage institutional and student projects linked to subjects in AppAdministrativa."
+keywords: ["projects", "proyectos", "subject", "materia", "CRUD"]
+---
+
+The **Proyectos** module lets you maintain a catalog of projects associated with the institution's subjects. Each project is tied to a specific subject via its subject code, giving you a clear picture of which course a project belongs to.
+
+## Data model
+
+Each project record stores three fields:
+
+```csharp
+public class ProyectoItem
+{
+    public string ID { get; set; }           // Project ID (e.g. P01)
+    public string ClaveMateria { get; set; } // Subject code this project belongs to
+    public string Nombre { get; set; }       // Project name
+}
+```
+
+| Field | Description | Example |
+|---|---|---|
+| `ID` | Unique identifier for the project | `P01` |
+| `ClaveMateria` | Code of the subject this project belongs to | `MAT-01` |
+| `Nombre` | Descriptive name of the project | `App Control de Inventarios` |
+
+### Linking projects to subjects
+
+The `ClaveMateria` field creates a direct relationship between a project and a subject in the **Materias** module. When you add or edit a project, you enter the subject code manually. This lets you filter or group projects by subject when reviewing records in the table.
+
+<Tip>
+  Use the subject code exactly as it appears in the Materias module (e.g., `MAT-01`, `MAT-05`) to keep references consistent across modules.
+</Tip>
+
+## Sample records
+
+The module ships with the following example data:
+
+| ID | ClaveMateria | Nombre |
+|---|---|---|
+| P01 | MAT-01 | App Control de Inventarios |
+| P02 | MAT-05 | Simulador de Redes Neuronales |
+
+## CRUD workflow
+
+<Steps>
+  <Step title="Open the Proyectos module">
+    Select **Proyectos** from the sidebar. The main table lists all existing project records with their ID, subject code, and name.
+  </Step>
+  <Step title="Add a project">
+    Click **Agregar**. The add-project dialog will open where you can enter the project's ID, subject code, and name.
+
+    <Note>
+      The **Agregar** dialog (`AgregarProyectoWindow`) is currently in development. Clicking **Agregar** shows the message "Funcionalidad para abrir ventana de Agregar Proyecto." until the dialog is fully implemented.
+    </Note>
+  </Step>
+  <Step title="Edit a project">
+    Select a row in the table, then click **Editar**.
+
+    <Note>
+      The **Editar** button currently shows a placeholder message "Editando proyecto seleccionado." rather than opening the full edit dialog. The `AgregarProyectoWindow` dialog exists in the codebase with complete add and edit constructors, but the page code has not yet been wired to call it. If no row is selected, the application shows "Selecciona un proyecto de la tabla."
+    </Note>
+  </Step>
+  <Step title="Delete a project">
+    Select the project you want to remove and click **Eliminar**. A confirmation dialog asks:
+
+    > ¿Eliminar {Nombre}?
+
+    Click **Yes** to permanently remove the record, or **No** to cancel.
+  </Step>
+</Steps>
+
+## Current state of the CRUD dialogs
+
+<Note>
+  Both **Agregar** and **Editar** are currently stubs in the page code. Clicking **Agregar** shows "Funcionalidad para abrir ventana de Agregar Proyecto." and clicking **Editar** (with a row selected) shows "Editando proyecto seleccionado." The `AgregarProyectoWindow` dialog class is fully implemented in the codebase with working add and edit constructors — the page event handlers simply have not been wired to open it yet. Only **Eliminar** is fully operational.
+</Note>
+
+<CardGroup cols={2}>
+  <Card title="Subjects" icon="book" href="/features/subjects">
+    View and manage the subjects that projects are linked to via ClaveMateria
+  </Card>
+  <Card title="Multimedia" icon="film" href="/features/multimedia">
+    Attach media content to your institutional projects
+  </Card>
+</CardGroup>

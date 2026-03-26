@@ -1,0 +1,112 @@
+---
+title: 'Subjects'
+description: 'Manage the academic subjects offered by your institution, including associated companies and syllabus file paths.'
+---
+
+The **Subjects** module lets you maintain the list of academic subjects in your institution's curriculum. Each subject has a unique ID, a name, a list of associated companies or technology providers, and a path to its syllabus document. Once defined, subjects serve as the reference point for projects via their ID code.
+
+## Data model
+
+Each subject record contains the following fields:
+
+```csharp
+public class Materia
+{
+    public string ID           { get; set; } // Subject code (e.g. MAT-01)
+    public string Nombre       { get; set; } // Subject name
+    public string Companias    { get; set; } // Associated companies or tech providers
+    public string RutaTemario  { get; set; } // File path to the syllabus document
+}
+```
+
+| Field | Description | Example |
+|---|---|---|
+| **ID** | Unique subject code used as the reference key across the application (e.g. `MAT-01`). | `MAT-01` |
+| **Nombre** | Full descriptive name of the subject. | `Desarrollo Móvil` |
+| **Companias** | Companies or organizations whose technologies the subject covers (comma-separated). | `Google, Apple` |
+| **RutaTemario** | Absolute file path to the subject's syllabus PDF or document. | `C:/Temarios/Movil.pdf` |
+
+## Sample records
+
+The module ships with the following example data:
+
+| ID | Nombre | Companias | RutaTemario |
+|---|---|---|---|
+| MAT-01 | Desarrollo Móvil | Google, Apple | C:/Temarios/Movil.pdf |
+| MAT-02 | Bases de Datos | Oracle, Microsoft | C:/Temarios/BD.pdf |
+| MAT-03 | Redes Neuronales | OpenAI, Meta | C:/Temarios/IA.pdf |
+
+## Adding a subject
+
+<Steps>
+  <Step title="Open the Subjects module">
+    Navigate to the **Materias** section from the main menu.
+  </Step>
+  <Step title="Click Agregar">
+    Click **Agregar** in the toolbar. The **Agregar Materia** window opens.
+  </Step>
+  <Step title="Enter the subject details">
+    Provide a unique **ID**, a descriptive **Nombre**, the relevant **Companias**, and the **RutaTemario** file path for the syllabus.
+  </Step>
+  <Step title="Save the record">
+    Click **Guardar**. The new subject appears in the data table immediately.
+  </Step>
+</Steps>
+
+## Editing a subject
+
+<Steps>
+  <Step title="Select a row">
+    Click the subject you want to modify in the data table.
+  </Step>
+  <Step title="Click Editar">
+    Click **Editar** in the toolbar. The **Agregar Materia** window opens pre-filled with the current values.
+  </Step>
+  <Step title="Update the fields">
+    Change any field as needed — for example, update **Companias** when the curriculum changes technology providers, or update **RutaTemario** if the syllabus file is moved.
+  </Step>
+  <Step title="Save">
+    Click **Guardar** to apply your changes.
+  </Step>
+</Steps>
+
+<Warning>
+  You must select a row before clicking **Editar**. If no subject is selected, the application displays: **Por favor, selecciona una materia de la tabla para editar.**
+</Warning>
+
+## Deleting a subject
+
+<Steps>
+  <Step title="Select a row">
+    Click the subject you want to remove.
+  </Step>
+  <Step title="Click Eliminar">
+    Click **Eliminar** in the toolbar.
+  </Step>
+  <Step title="Confirm the deletion">
+    A dialog asks: **¿Estás seguro de que deseas eliminar esta materia?** Click **Sí** to confirm or **No** to cancel.
+  </Step>
+</Steps>
+
+<Warning>
+  Deleting a subject is permanent. Projects that reference its **ID** via `ClaveMateria` will retain the old code as a string, but there will no longer be a matching subject record. Review the [Projects](/features/projects) module before deleting a subject.
+</Warning>
+
+## Searching and filtering
+
+The toolbar includes a hover-triggered **Filtros** dropdown. Use it to filter the subject list by any field. The table updates in real time as you apply the filter.
+
+## How subjects relate to other modules
+
+<CardGroup cols={2}>
+  <Card title="Projects" icon="folder-open" href="/features/projects">
+    Student projects reference a subject via `ClaveMateria`. Use the subject **ID** exactly as shown in this module when creating project records.
+  </Card>
+  <Card title="Schedules" icon="clock" href="/features/schedules">
+    Schedule entries link professors and classrooms to specific time slots. Use subject IDs as contextual references when naming or grouping schedule records.
+  </Card>
+</CardGroup>
+
+<Tip>
+  Define all subjects before creating projects. This ensures consistent ID references and prevents orphaned records with unresolvable subject codes.
+</Tip>

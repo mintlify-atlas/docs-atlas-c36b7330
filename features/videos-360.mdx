@@ -1,0 +1,125 @@
+---
+title: "Videos 360°"
+description: "Manage 360-degree video recordings for classrooms using a four-angle (A, B, C, D) file structure in AppAdministrativa."
+keywords: ["360 video", "videos 360", "classroom", "aula", "multi-angle", "CRUD"]
+---
+
+The **Videos 360°** module lets you register and manage 360-degree video recordings associated with classrooms. Each record links a classroom to up to four video files representing different camera angles (A, B, C, D), enabling a complete spatial view of the room.
+
+## Data model
+
+Each 360° video record stores six fields:
+
+```csharp
+public class Video360Item
+{
+    public string ID { get; set; }      // Record ID (e.g. V01)
+    public string IDAula { get; set; }  // Classroom ID this video is associated with
+    public string RutaA { get; set; }   // Path to angle A video file
+    public string RutaB { get; set; }   // Path to angle B video file
+    public string RutaC { get; set; }   // Path to angle C video file
+    public string RutaD { get; set; }   // Path to angle D video file
+}
+```
+
+| Field | Description | Example |
+|---|---|---|
+| `ID` | Unique identifier for the video record | `V01` |
+| `IDAula` | ID of the classroom this recording covers | `A101` |
+| `RutaA` | Absolute path to the angle A video file | `C:/Videos/A_01.mp4` |
+| `RutaB` | Absolute path to the angle B video file | `C:/Videos/B_01.mp4` |
+| `RutaC` | Absolute path to the angle C video file | `C:/Videos/C_01.mp4` |
+| `RutaD` | Absolute path to the angle D video file | `C:/Videos/D_01.mp4` |
+
+## The four-angle structure
+
+Each classroom video record can reference up to four separate video files, one per angle:
+
+<CardGroup cols={2}>
+  <Card title="Angle A" icon="video">
+    Typically the front of the room — facing the board or projection screen.
+  </Card>
+  <Card title="Angle B" icon="video">
+    The back of the room — capturing the student seating area from behind.
+  </Card>
+  <Card title="Angle C" icon="video">
+    The left side of the room — covering the lateral perspective.
+  </Card>
+  <Card title="Angle D" icon="video">
+    The right side of the room — completing the full 360° coverage.
+  </Card>
+</CardGroup>
+
+Using four files instead of a single stitched video gives you flexibility: you can record angles independently and update individual angles without re-uploading the full recording.
+
+### Linking videos to classrooms
+
+The `IDAula` field connects a video record to a classroom in the **Aulas** module. Enter the classroom ID exactly as it appears in the Aulas registry (e.g., `A101`) to maintain a consistent reference.
+
+<Tip>
+  One classroom can have multiple video records — for example, recordings from different semesters or events. Use the `ID` field (e.g., `V01`, `V02`) to distinguish between them.
+</Tip>
+
+## Sample records
+
+The module ships with the following example data:
+
+| ID | IDAula | RutaA | RutaB | RutaC | RutaD |
+|---|---|---|---|---|---|
+| V01 | A101 | C:/Videos/A_01.mp4 | C:/Videos/B_01.mp4 | C:/Videos/C_01.mp4 | C:/Videos/D_01.mp4 |
+
+## CRUD workflow
+
+<Steps>
+  <Step title="Open the Videos 360° module">
+    Select **Videos 360°** from the sidebar. The table lists all existing records with their ID, classroom ID, and the four file paths.
+  </Step>
+  <Step title="Add a video record">
+    Click **Agregar**. The `AgregarVideo360Window` dialog opens. Fill in the record ID, classroom ID, and the file paths for each of the four angles, then confirm. The new record appears in the table immediately.
+  </Step>
+  <Step title="Edit a video record">
+    Select a row in the table, then click **Editar**. The same dialog opens pre-populated with the selected record's data. Update any field and confirm to save your changes.
+
+    <Warning>
+      If no row is selected when you click **Editar**, the application shows "Por favor, selecciona un registro para editar." Select a record first before attempting to edit.
+    </Warning>
+  </Step>
+  <Step title="Delete a video record">
+    Select the record you want to remove and click **Eliminar**. A confirmation dialog asks:
+
+    > ¿Eliminar registro {ID}?
+
+    Click **Yes** to permanently remove the record, or **No** to cancel. The video files themselves are not deleted from disk.
+  </Step>
+</Steps>
+
+## Tips for organizing video files
+
+<Tip>
+  Create a dedicated folder for 360° videos and use a consistent naming convention that includes the classroom ID and angle, for example:
+
+  ```
+  C:/Videos/
+    A101_A.mp4
+    A101_B.mp4
+    A101_C.mp4
+    A101_D.mp4
+    B202_A.mp4
+    ...
+  ```
+
+  This makes it straightforward to locate files when adding or updating records, and simplifies any future migration to a different storage location.
+</Tip>
+
+<Warning>
+  AppAdministrativa stores file paths as string references only — it does not copy or embed the video files. If you move or rename a file after adding the record, update the corresponding `RutaA`–`RutaD` field manually to avoid broken references.
+</Warning>
+
+<CardGroup cols={2}>
+  <Card title="Classrooms" icon="door-closed" href="/features/classrooms">
+    View the classroom registry to find the correct IDAula values
+  </Card>
+  <Card title="Multimedia" icon="film" href="/features/multimedia">
+    Manage other institutional media files outside of 360° recordings
+  </Card>
+</CardGroup>

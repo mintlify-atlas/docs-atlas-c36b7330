@@ -1,0 +1,324 @@
+---
+title: 'Data models'
+description: 'Reference for all C# data model classes used across AppAdministrativa modules.'
+keywords: ['data models', 'C#', 'classes', 'properties', 'schema']
+---
+
+Each management module declares its own model class in the page's code-behind file. All models are plain C# classes with string properties (and one `bool`). They are used as the generic type argument for `ObservableCollection<T>` and as the row type for `DataGrid` bindings.
+
+## Profesor
+
+Declared in `Profesores.xaml.cs`. Represents a faculty member.
+
+```csharp
+public class Profesor
+{
+    public string Clave          { get; set; }  // Unique professor code, e.g. "P001"
+    public string Nombre         { get; set; }  // Full name, e.g. "Dr. Juan Pérez"
+    public string Estudios       { get; set; }  // Academic background, e.g. "Doctorado en Ingeniería"
+    public string Investigaciones { get; set; } // Research lines or publications
+    public string Semblanza      { get; set; }  // Short professional biography
+    public string Fotografia     { get; set; }  // File path to profile photo
+    public string Audio          { get; set; }  // File path to audio presentation
+}
+```
+
+<ResponseField name="Clave" type="string" required>
+  Unique identifier code for the professor. Used as a foreign key in `FilaHorario.IDProfesor`.
+</ResponseField>
+
+<ResponseField name="Nombre" type="string" required>
+  Full display name of the professor.
+</ResponseField>
+
+<ResponseField name="Estudios" type="string">
+  Academic degrees and qualifications.
+</ResponseField>
+
+<ResponseField name="Investigaciones" type="string">
+  Description of current research lines or published works.
+</ResponseField>
+
+<ResponseField name="Semblanza" type="string">
+  Short professional biography shown in the UI profile view.
+</ResponseField>
+
+<ResponseField name="Fotografia" type="string">
+  Absolute or relative file-system path to the professor's profile image.
+</ResponseField>
+
+<ResponseField name="Audio" type="string">
+  File-system path to an audio clip (introduction or presentation).
+</ResponseField>
+
+---
+
+## Materia
+
+Declared in `Materias.xaml.cs`. Represents an academic subject in the curriculum.
+
+```csharp
+public class Materia
+{
+    public string ID           { get; set; }  // Subject code, e.g. "MAT-01"
+    public string Nombre       { get; set; }  // Subject name, e.g. "Desarrollo Móvil"
+    public string Companias    { get; set; }  // Related companies, e.g. "Google, Apple"
+    public string RutaTemario  { get; set; }  // Syllabus file path, e.g. "C:/Temarios/Movil.pdf"
+}
+```
+
+<ResponseField name="ID" type="string" required>
+  Unique subject code. Referenced by `ProyectoItem.ClaveMateria` to link projects to subjects.
+</ResponseField>
+
+<ResponseField name="Nombre" type="string" required>
+  Full descriptive name of the subject.
+</ResponseField>
+
+<ResponseField name="Companias" type="string">
+  Comma-separated list of companies or technology providers whose tools are covered in the subject (e.g., `"Oracle, Microsoft"`).
+</ResponseField>
+
+<ResponseField name="RutaTemario" type="string">
+  Absolute file-system path to the subject's syllabus document (e.g., a PDF at `C:/Temarios/BD.pdf`).
+</ResponseField>
+
+---
+
+## FilaAula
+
+Declared in `Aula.xaml.cs`. Represents a classroom or physical space.
+
+```csharp
+public class FilaAula
+{
+    public string ID     { get; set; }  // Unique room identifier, e.g. "A-101"
+    public string Piso   { get; set; }  // Floor number or name, e.g. "1", "PB"
+    public string Tipo   { get; set; }  // Room type, e.g. "Laboratorio", "Salón"
+    public string Estado { get; set; }  // Availability status, e.g. "Disponible", "Ocupada"
+}
+```
+
+<ResponseField name="ID" type="string" required>
+  Unique room identifier. Used as a foreign key in `FilaHorario.IDAula` and `Video360Item.IDAula`.
+</ResponseField>
+
+<ResponseField name="Piso" type="string">
+  Floor or level where the room is located.
+</ResponseField>
+
+<ResponseField name="Tipo" type="string">
+  Category of the room (e.g., `"Laboratorio"`, `"Salón de clases"`, `"Auditorio"`).
+</ResponseField>
+
+<ResponseField name="Estado" type="string">
+  Current occupancy or availability status (e.g., `"Disponible"`, `"Ocupada"`, `"En mantenimiento"`).
+</ResponseField>
+
+---
+
+## FilaHorario
+
+Declared in `Horarios.xaml.cs`. Represents a scheduled class session. Records are persisted in `horarios.db`.
+
+```csharp
+public class FilaHorario
+{
+    public string Clave       { get; set; }  // Unique schedule entry key, e.g. "H001"
+    public string Tipo        { get; set; }  // Session type, e.g. "Clase", "Laboratorio"
+    public string RangoHorario { get; set; } // Time range, e.g. "08:00 - 10:00"
+    public string IDProfesor  { get; set; }  // FK → Profesor.Clave
+    public string IDAula      { get; set; }  // FK → FilaAula.ID
+}
+```
+
+<ResponseField name="Clave" type="string" required>
+  Primary key for the schedule entry.
+</ResponseField>
+
+<ResponseField name="Tipo" type="string">
+  Type of session (e.g., `"Clase teórica"`, `"Práctica de laboratorio"`).
+</ResponseField>
+
+<ResponseField name="RangoHorario" type="string">
+  Human-readable time range string (e.g., `"08:00 - 10:00"`, `"Lunes 10:00 - 12:00"`).
+</ResponseField>
+
+<ResponseField name="IDProfesor" type="string">
+  Foreign key referencing `Profesor.Clave`. Identifies the instructor for the session.
+</ResponseField>
+
+<ResponseField name="IDAula" type="string">
+  Foreign key referencing `FilaAula.ID`. Identifies the room for the session.
+</ResponseField>
+
+---
+
+## MultimediaItem
+
+Declared in `Multimedia.xaml.cs`. Represents a multimedia resource linked to a project.
+
+```csharp
+public class MultimediaItem
+{
+    public string ID             { get; set; }  // Unique identifier, e.g. "M001"
+    public string NombreProyecto { get; set; }  // Parent project name
+    public string Ruta           { get; set; }  // File path to the media file
+    public string Descripcion    { get; set; }  // Brief description of the content
+}
+```
+
+<ResponseField name="ID" type="string" required>
+  Unique identifier for the multimedia record.
+</ResponseField>
+
+<ResponseField name="NombreProyecto" type="string">
+  Name of the project this media belongs to. Correlates with `ProyectoItem.Nombre`.
+</ResponseField>
+
+<ResponseField name="Ruta" type="string">
+  File-system path to the media file (video, image, document, etc.).
+</ResponseField>
+
+<ResponseField name="Descripcion" type="string">
+  Human-readable description of the media content.
+</ResponseField>
+
+---
+
+## Video360Item
+
+Declared in `Videos360.xaml.cs`. Represents a 360-degree video asset associated with a classroom. Each item holds up to four camera-angle paths.
+
+```csharp
+public class Video360Item
+{
+    public string ID    { get; set; }  // Unique identifier, e.g. "V001"
+    public string IDAula { get; set; } // FK → FilaAula.ID
+    public string RutaA  { get; set; } // File path — angle A (e.g. North)
+    public string RutaB  { get; set; } // File path — angle B (e.g. South)
+    public string RutaC  { get; set; } // File path — angle C (e.g. East)
+    public string RutaD  { get; set; } // File path — angle D (e.g. West)
+}
+```
+
+<ResponseField name="ID" type="string" required>
+  Unique identifier for the 360-video record.
+</ResponseField>
+
+<ResponseField name="IDAula" type="string">
+  Foreign key referencing `FilaAula.ID`. Links the video to a specific classroom.
+</ResponseField>
+
+<ResponseField name="RutaA" type="string">
+  File-system path to the first camera-angle video file.
+</ResponseField>
+
+<ResponseField name="RutaB" type="string">
+  File-system path to the second camera-angle video file.
+</ResponseField>
+
+<ResponseField name="RutaC" type="string">
+  File-system path to the third camera-angle video file.
+</ResponseField>
+
+<ResponseField name="RutaD" type="string">
+  File-system path to the fourth camera-angle video file.
+</ResponseField>
+
+---
+
+## Camara
+
+Declared in `Camaras.xaml.cs`. Represents a live security or monitoring camera.
+
+```csharp
+public class Camara
+{
+    public string Titulo         { get; set; }  // Display label, e.g. "Cámara del piso 1"
+    public string IP             { get; set; }  // IPv6 or IPv4 address
+    public string Ruta           { get; set; }  // Storage path for captured images
+    public bool   EstaConectada  { get; set; }  // True when camera has network connectivity (RF_018)
+
+    // Derived — computed from EstaConectada, not stored
+    public string TextoBotonConexion => EstaConectada ? "Conectada" : "Desconectada";
+}
+```
+
+<ResponseField name="Titulo" type="string" required>
+  Human-readable display name shown in the camera list (e.g., `"Cámara del piso 1"`).
+</ResponseField>
+
+<ResponseField name="IP" type="string">
+  IPv6 or IPv4 address of the camera device. The default configuration uses full IPv6 notation (e.g., `2001:0db8:85a3:0000:0000:8a2e:0370:7334`).
+</ResponseField>
+
+<ResponseField name="Ruta" type="string">
+  File-system path to the directory where captured images from this camera are stored (e.g., `C:\Users\Public`).
+</ResponseField>
+
+<ResponseField name="EstaConectada" type="boolean">
+  Indicates whether the camera currently has network connectivity. Corresponds to requirement **RF_018**. When `false`, a warning dialog is shown at module load.
+</ResponseField>
+
+<ResponseField name="TextoBotonConexion" type="string (computed)">
+  Derived property. Returns `"Conectada"` when `EstaConectada` is `true`, and `"Desconectada"` when `false`. Not stored — computed at runtime via `=>` expression.
+</ResponseField>
+
+---
+
+## UsuarioItem
+
+Declared in `Usuarios.xaml.cs`. Represents an application user account.
+
+```csharp
+public class UsuarioItem
+{
+    public string ID             { get; set; }  // Unique user ID, e.g. "U001"
+    public string NombreUsuario  { get; set; }  // Login username, e.g. "admin"
+    public string Password       { get; set; }  // Password string
+}
+```
+
+<ResponseField name="ID" type="string" required>
+  Unique identifier for the user account.
+</ResponseField>
+
+<ResponseField name="NombreUsuario" type="string" required>
+  The login username used to authenticate in `MainWindow`.
+</ResponseField>
+
+<ResponseField name="Password" type="string" required>
+  The user's password. Stored as a plain string in the current implementation.
+</ResponseField>
+
+<Warning>
+  Passwords are stored as plain strings. If you extend this application to persist user data, implement hashing (e.g., `BCrypt` or `PBKDF2`) before writing passwords to any storage layer.
+</Warning>
+
+---
+
+## ProyectoItem
+
+Declared in `Proyectos.xaml.cs`. Represents an academic or research project.
+
+```csharp
+public class ProyectoItem
+{
+    public string ID           { get; set; }  // Unique project ID, e.g. "PR001"
+    public string ClaveMateria { get; set; }  // Subject code the project belongs to
+    public string Nombre       { get; set; }  // Project title, e.g. "Sistema de Riego Automatizado"
+}
+```
+
+<ResponseField name="ID" type="string" required>
+  Unique identifier for the project.
+</ResponseField>
+
+<ResponseField name="ClaveMateria" type="string">
+  Subject code linking this project to a subject in the `Materias` module.
+</ResponseField>
+
+<ResponseField name="Nombre" type="string" required>
+  Display name or title of the project. Also referenced by `MultimediaItem.NombreProyecto`.
+</ResponseField>

@@ -1,0 +1,116 @@
+---
+title: 'Professors'
+description: 'Manage the professor roster for your institution, including academic background, research areas, and media attachments.'
+keywords: ['professors', 'profesores', 'faculty', 'academic management']
+---
+
+The **Professors** module lets you maintain a complete registry of faculty members. Each professor record stores personal and academic information, research focus, a biographical summary, and optional photo and audio attachments. You can add, edit, or remove professors at any time, and use the built-in search filter to locate records quickly.
+
+## Data model
+
+Each professor record contains the following fields:
+
+```csharp
+public class Profesor
+{
+    public string Clave { get; set; }           // Unique key/ID
+    public string Nombre { get; set; }          // Full name
+    public string Estudios { get; set; }        // Academic background
+    public string Investigaciones { get; set; } // Research areas
+    public string Semblanza { get; set; }       // Bio/profile text
+    public string Fotografia { get; set; }      // Photo file path
+    public string Audio { get; set; }           // Audio file path
+}
+```
+
+| Field | Description |
+|---|---|
+| **Clave** | Unique identifier for the professor (e.g. `01`, `02`). No two professors may share the same key. |
+| **Nombre** | Full name in uppercase (e.g. `PUENTE MONTEJANO CESAR AUGUSTO`). |
+| **Estudios** | Highest academic degree and field (e.g. `Maestría en Sistemas`). |
+| **Investigaciones** | Current or primary research area (e.g. `IA en la educación`). |
+| **Semblanza** | Free-form biographical text or professional profile. |
+| **Fotografía** | File path to a photo image. Leave blank if no photo is available. |
+| **Audio** | File path to an audio clip (e.g. a recorded introduction). Leave blank if not applicable. |
+
+## Adding a professor
+
+<Steps>
+  <Step title="Open the Professors module">
+    Navigate to the **Profesores** section from the main menu.
+  </Step>
+  <Step title="Click Agregar">
+    Click **Agregar** in the toolbar. The **Agregar Profesor** window opens.
+  </Step>
+  <Step title="Fill in the fields">
+    Enter all required information: **Clave**, **Nombre**, **Estudios**, **Investigaciones**, and **Semblanza**. Optionally attach a photo and audio file.
+  </Step>
+  <Step title="Save the record">
+    Confirm the form. If the entry is valid, the new professor appears in the table immediately.
+  </Step>
+</Steps>
+
+<Note>
+  The **Clave** field must be unique across all professor records. If you enter a key that already exists, the system rejects the entry and prompts you to use a different value.
+</Note>
+
+## Editing a professor
+
+<Steps>
+  <Step title="Select a row">
+    Click the professor you want to modify in the data table.
+  </Step>
+  <Step title="Click Editar">
+    Click **Editar** in the toolbar. The **Agregar Profesor** window opens pre-filled with the selected record's data.
+  </Step>
+  <Step title="Make your changes">
+    Update any fields as needed.
+  </Step>
+  <Step title="Save">
+    Confirm the form to apply the changes.
+  </Step>
+</Steps>
+
+<Warning>
+  You must select a row before clicking **Editar**. If no professor is selected, the edit action does nothing.
+</Warning>
+
+## Deleting a professor
+
+<Steps>
+  <Step title="Select a row">
+    Click the professor you want to remove.
+  </Step>
+  <Step title="Click Eliminar">
+    Click **Eliminar** in the toolbar.
+  </Step>
+  <Step title="Confirm the deletion">
+    A confirmation dialog appears: **¿Eliminar a {Nombre}?** Click **Sí** to proceed or **No** to cancel.
+  </Step>
+</Steps>
+
+<Warning>
+  Deleting a professor is permanent. There is no undo option after you confirm the dialog.
+</Warning>
+
+## Searching and filtering
+
+The toolbar includes a **Filtros** dropdown that appears when you hover over the filter control. Use it to narrow the table view by any professor attribute — for example, by name or research area. The table updates in real time as you apply filters, without modifying the underlying data.
+
+<Tip>
+  Use the filter dropdown to quickly locate a professor by research area when assigning them to a schedule or project.
+</Tip>
+
+## Duplicate validation
+
+When you open the **Agregar Profesor** window, the application passes the full list of existing professor records to the dialog. Before saving, the window checks whether the **Clave** you entered already exists in that list. If a duplicate is found, the save operation is blocked and you are prompted to enter a unique key.
+
+This validation applies only when adding a new professor. When editing, the original key is retained and not re-validated against itself.
+
+## Sample records
+
+| Clave | Nombre | Estudios | Investigaciones |
+|---|---|---|---|
+| 01 | PUENTE MONTEJANO CESAR AUGUSTO | Maestría en Sistemas | IA en la educación |
+| 02 | MARTINEZ PEREZ FRANCISCO EDUARDO | Doctorado en Ciencias | Bases de datos distribuidas |
+| 03 | NAVA MUNOZ SANDRA EDITH | Ingeniería en Redes | Ciberseguridad |

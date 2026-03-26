@@ -1,0 +1,108 @@
+---
+title: 'Navigation menu'
+description: 'How the collapsible sidebar navigation works in AppAdministrativa, including all menu items, hover-to-expand behavior, and the exit confirmation dialog.'
+keywords: ['navigation', 'sidebar', 'menu', 'collapsed', 'expanded', 'AppAdministrativa']
+---
+
+The sidebar navigation (**BarraLateral**) runs along the left edge of the application. It gives you access to every module in AppAdministrativa and collapses out of the way to maximize your working space.
+
+## Collapsed and expanded states
+
+The sidebar has two states:
+
+| State | Width | What you see |
+|---|---|---|
+| Collapsed | 60 px | Icon only for each menu item |
+| Expanded | 200 px | Icon plus text label for each menu item |
+
+The sidebar background is `#8AAADD` (a medium blue) in both states.
+
+### Hover-to-expand behavior
+
+The sidebar expands and collapses automatically based on your mouse position:
+
+- **Hover over the sidebar** — the width animates from 60 px to 200 px. The **Administrar** section label and all item text labels become visible.
+- **Move the mouse away** — the sidebar collapses back to 60 px and the text labels are hidden.
+
+<Note>
+  You do not need to click anything to expand the sidebar. Simply moving your cursor over it is enough.
+</Note>
+
+## Selecting a menu item
+
+When you click a menu item:
+
+1. The selected item's background changes to `#678EC2` (a mid-tone blue highlight), making it visually distinct from the other items.
+2. The sidebar automatically collapses back to 60 px so the content area regains its full width.
+3. The corresponding module page loads in the **FrameSecundario** content area.
+
+<Tip>
+  If you want to see the full name of the currently selected item, hover over the sidebar to expand it — the highlighted item will be immediately visible.
+</Tip>
+
+## Navigation items
+
+The menu is divided into two groups.
+
+### Main group
+
+<CardGroup cols={2}>
+  <Card title="Profesores" icon="chalkboard-teacher">
+    Manage teacher records. This module is selected by default when the application loads.
+  </Card>
+  <Card title="Aulas" icon="door-open">
+    Manage classroom resources and assignments.
+  </Card>
+  <Card title="Materias" icon="book">
+    Manage subjects and course definitions.
+  </Card>
+  <Card title="Horarios" icon="calendar">
+    View and edit class schedules.
+  </Card>
+  <Card title="Proyectos" icon="folder-open">
+    Manage institutional projects.
+  </Card>
+  <Card title="Multimedia" icon="photo-film">
+    Manage multimedia resources such as images and files.
+  </Card>
+  <Card title="Videos 360" icon="video">
+    Manage 360-degree video content.
+  </Card>
+</CardGroup>
+
+### Administrar group
+
+This group is labelled **Administrar**. The label is only visible when the sidebar is expanded. It contains administrative functions intended for privileged users.
+
+<CardGroup cols={2}>
+  <Card title="Usuarios" icon="users">
+    Manage application user accounts.
+  </Card>
+  <Card title="Cámaras" icon="camera">
+    Manage connected camera devices.
+  </Card>
+</CardGroup>
+
+## Default selection on load
+
+When the application finishes loading after login, **Profesores** is automatically selected and highlighted. The Profesores module loads into the content frame without requiring any action from you.
+
+## Salir (exit) button
+
+At the bottom of the sidebar is the **Salir** button. Clicking it does not immediately close the application.
+
+<Steps>
+  <Step title="Click Salir">
+    Click the **Salir** button at the bottom of the sidebar.
+  </Step>
+  <Step title="Confirm in the dialog">
+    A confirmation dialog appears with the message: **¿Deseas cerrar sesión?** Click **Sí** to exit or **No** to return to the application.
+  </Step>
+  <Step title="Application closes">
+    If you confirm, the application closes. If you cancel, you return to the current module with no changes.
+  </Step>
+</Steps>
+
+<Warning>
+  Make sure you have saved any unsaved changes in the active module before clicking **Salir**. The confirmation dialog does not warn you about unsaved work.
+</Warning>

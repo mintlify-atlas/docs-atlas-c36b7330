@@ -1,0 +1,123 @@
+---
+title: 'User management'
+description: 'Create, edit, and remove user accounts that can access AppAdministrativa.'
+keywords: ['users', 'accounts', 'administration', 'credentials', 'CRUD']
+---
+
+The **Usuarios** module lets administrators manage the user accounts that have access to AppAdministrativa. From this screen you can add new users, update existing credentials, and remove accounts that are no longer needed.
+
+## User data model
+
+Each user account contains three fields:
+
+```csharp UsuarioItem.cs
+public class UsuarioItem
+{
+    public string ID { get; set; }            // User ID (e.g. "001")
+    public string NombreUsuario { get; set; } // Username
+    public string Password { get; set; }      // Password
+}
+```
+
+| Field | Description | Example |
+|---|---|---|
+| `ID` | Unique numeric identifier for the user. Assigned at creation and read-only after saving. | `001` |
+| `NombreUsuario` | The username used to log in. Must be unique across all accounts. | `Luis_Admin` |
+| `Password` | The account password stored for authentication. | — |
+
+<Warning>
+  Passwords are stored as part of the user record. Avoid using easily guessable values, and do not share passwords across accounts. Review your institution's security policy for requirements on password length and complexity.
+</Warning>
+
+## CRUD workflow
+
+### Adding a user
+
+<Steps>
+  <Step title="Open the Usuarios screen">
+    Navigate to the **Administration** section and select **Usuarios** from the sidebar.
+  </Step>
+  <Step title="Click Agregar">
+    Click **Agregar**. The **AgregarUsuarioWindow** dialog opens.
+  </Step>
+  <Step title="Fill in the user details">
+    Enter a unique **ID**, a **NombreUsuario**, and a **Password** for the new account.
+  </Step>
+  <Step title="Confirm and save">
+    Click the confirmation button in the dialog. When the dialog closes with a successful result (`ShowDialog() == true`), the new user is added to the table immediately.
+  </Step>
+</Steps>
+
+### Editing a user
+
+<Steps>
+  <Step title="Select a user">
+    Click on the row in the table that corresponds to the account you want to update. A row must be selected before you can edit.
+  </Step>
+  <Step title="Click Editar">
+    Click **Editar**. The **AgregarUsuarioWindow** dialog opens in edit mode, pre-populated with the selected user's current values.
+  </Step>
+  <Step title="Update the fields">
+    Change the **NombreUsuario** or **Password** as needed. The **ID** field identifies the record and should not be changed.
+  </Step>
+  <Step title="Save the changes">
+    Confirm in the dialog. The table reflects the updated values immediately.
+  </Step>
+</Steps>
+
+<Note>
+  If you click **Editar** without first selecting a row, the application displays the message: *"Por favor, selecciona un usuario de la tabla para editar."* Select a row and try again.
+</Note>
+
+### Deleting a user
+
+<Steps>
+  <Step title="Select the user to remove">
+    Click on the row in the table for the account you want to delete.
+  </Step>
+  <Step title="Click Eliminar">
+    Click **Eliminar**. A confirmation dialog appears:
+
+    > *¿Estás seguro de que deseas eliminar al usuario {NombreUsuario}?*
+
+    The dialog uses a **Yes/No** warning prompt (per requirement RF_3.16).
+  </Step>
+  <Step title="Confirm the deletion">
+    Click **Yes** to permanently remove the account. Click **No** to cancel without making any changes.
+  </Step>
+</Steps>
+
+<Warning>
+  Deleting a user is permanent. The account cannot be recovered after you confirm the deletion. Verify you have selected the correct user before clicking **Yes**.
+</Warning>
+
+## Sample accounts
+
+The following accounts are pre-loaded as sample data:
+
+| ID | NombreUsuario | Notes |
+|---|---|---|
+| `001` | `Luis_Admin` | Administrator account |
+| `002` | `Ariel_Lara` | Standard user |
+| `003` | `User_Test` | Test account |
+
+<Tip>
+  Remove or update test accounts like `User_Test` before deploying the application in a production environment.
+</Tip>
+
+## Best practices for usernames
+
+<CardGroup cols={2}>
+  <Card title="Use a consistent format" icon="text-cursor-input">
+    Adopt a naming convention and apply it uniformly. For example, `Firstname_Lastname` or `Role_Name` (as seen in `Luis_Admin` and `Ariel_Lara`). Consistency makes it easier to identify account owners at a glance.
+  </Card>
+  <Card title="Avoid special characters" icon="triangle-alert">
+    Stick to letters, numbers, and underscores in usernames. Special characters or spaces can cause unexpected behavior in downstream systems that consume the username field.
+  </Card>
+  <Card title="Reflect roles in admin usernames" icon="shield-check">
+    For accounts with elevated privileges, include a role indicator in the username (e.g., `_Admin`). This makes it visually clear in the table which accounts have administrative access.
+  </Card>
+  <Card title="Disable test accounts before go-live" icon="flask-conical">
+    Delete or rename accounts created for testing purposes before the application goes live. Test credentials with known passwords are a common security risk.
+  </Card>
+</CardGroup>

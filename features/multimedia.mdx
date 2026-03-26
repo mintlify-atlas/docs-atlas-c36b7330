@@ -1,0 +1,99 @@
+---
+title: "Multimedia"
+description: "Manage institutional media files — videos, presentations, and other content — with file path references in AppAdministrativa."
+keywords: ["multimedia", "media", "video", "file path", "ruta", "CRUD"]
+---
+
+The **Multimedia** module gives you a centralized registry of media files used by the institution. Each record stores a reference to a file on the local file system along with a human-readable name and description, so administrators can quickly locate and identify institutional content.
+
+## Data model
+
+Each multimedia record stores four fields:
+
+```csharp
+public class MultimediaItem
+{
+    public string ID { get; set; }              // Media ID (e.g. M01)
+    public string NombreProyecto { get; set; }  // Project/content name
+    public string Ruta { get; set; }            // File system path to media file
+    public string Descripcion { get; set; }     // Description of the content
+}
+```
+
+| Field | Description | Example |
+|---|---|---|
+| `ID` | Unique identifier for the media record | `M01` |
+| `NombreProyecto` | Name of the project or content this media belongs to | `Video Institucional` |
+| `Ruta` | Absolute file system path to the media file | `C:/Media/Institucional.mp4` |
+| `Descripcion` | Short description of the content | `Video de presentación.` |
+
+### Specifying file paths
+
+The `Ruta` field accepts an absolute Windows file path pointing to the media file on the local machine or a network drive accessible from the machine running AppAdministrativa.
+
+<Tip>
+  Organize media files in a dedicated folder (e.g., `C:/Media/`) before adding records. Consistent path conventions make it easier to relocate files and update records in bulk if the storage location changes.
+</Tip>
+
+<Warning>
+  AppAdministrativa stores the path as a string reference — it does not copy or embed the file. If you move or rename the file after adding the record, you must update the `Ruta` field manually to keep the reference valid.
+</Warning>
+
+## Sample records
+
+The module ships with the following example data:
+
+| ID | NombreProyecto | Ruta | Descripcion |
+|---|---|---|---|
+| M01 | Video Institucional | C:/Media/Institucional.mp4 | Video de presentación. |
+
+## CRUD workflow
+
+<Steps>
+  <Step title="Open the Multimedia module">
+    Select **Multimedia** from the sidebar. The table lists all registered media records with their ID, project name, file path, and description.
+  </Step>
+  <Step title="Add a media record">
+    Click **Agregar**. The `AgregarMultimediaWindow` dialog opens. Fill in the ID, project name, file path, and description, then confirm. The new record is added to the table immediately.
+  </Step>
+  <Step title="Edit a media record">
+    Select a row in the table, then click **Editar**. The same dialog opens pre-populated with the selected record's data. Update any field and confirm to save the changes.
+
+    <Warning>
+      If no row is selected when you click **Editar**, the application shows "Por favor, selecciona un registro de la tabla para editar." Select a record first before attempting to edit.
+    </Warning>
+  </Step>
+  <Step title="Delete a media record">
+    Select the record you want to remove and click **Eliminar**. A confirmation dialog asks:
+
+    > ¿Eliminar {NombreProyecto}?
+
+    Click **Yes** to permanently remove the record, or **No** to cancel. This removes only the registry entry — the file itself is not deleted from disk.
+  </Step>
+</Steps>
+
+## Use cases
+
+<CardGroup cols={2}>
+  <Card title="Institutional presentations" icon="presentation">
+    Register promotional or orientation videos shown to incoming students, staff, or visitors.
+  </Card>
+  <Card title="Course materials" icon="book-open">
+    Link recorded lectures, tutorials, or instructional videos to the projects and subjects they support.
+  </Card>
+  <Card title="Event recordings" icon="video">
+    Archive recordings of institutional events, ceremonies, or assemblies for future reference.
+  </Card>
+  <Card title="Administrative content" icon="folder">
+    Store internal presentations, training videos, or procedural guides used by administrative staff.
+  </Card>
+</CardGroup>
+
+<CardGroup cols={2}>
+  <Card title="Projects" icon="folder-open" href="/features/projects">
+    View the projects that multimedia records can be associated with
+  </Card>
+  <Card title="Videos 360°" icon="vr-cardboard" href="/features/videos-360">
+    Manage 360-degree classroom videos with multi-angle file paths
+  </Card>
+</CardGroup>

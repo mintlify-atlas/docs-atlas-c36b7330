@@ -1,0 +1,119 @@
+---
+title: 'Classrooms'
+description: 'Track classroom and laboratory spaces across your institution, including floor, room type, and current availability status.'
+keywords: ['classrooms', 'aulas', 'rooms', 'academic management']
+---
+
+The **Classrooms** module gives you a central registry of every physical space available for instruction — lecture halls, computer labs, networking labs, and any other room type your institution uses. Each record captures where the room is located, what it is equipped for, and whether it is currently available for scheduling.
+
+## Data model
+
+Each classroom record contains the following fields:
+
+```csharp
+public class FilaAula
+{
+    public string ID { get; set; }     // Room identifier (e.g. ING-101)
+    public string Piso { get; set; }   // Floor number
+    public string Tipo { get; set; }   // Room type
+    public string Estado { get; set; } // Availability status
+}
+```
+
+| Field | Description |
+|---|---|
+| **ID** | Unique room identifier following the campus naming convention (e.g. `ING-101`). |
+| **Piso** | Floor number where the room is located (e.g. `1`, `2`). |
+| **Tipo** | The room's primary use or equipment category (e.g. `Laboratorio de Redes`, `Aula Teórica`). |
+| **Estado** | Current availability status. Must be one of the three values below. |
+
+### Valid Estado values
+
+<CardGroup cols={3}>
+  <Card title="Disponible" icon="circle-check">
+    The room is free and can be assigned to a schedule.
+  </Card>
+  <Card title="Ocupada" icon="circle-xmark">
+    The room is currently in use and unavailable for new assignments.
+  </Card>
+  <Card title="Mantenimiento" icon="wrench">
+    The room is undergoing maintenance and should not be scheduled.
+  </Card>
+</CardGroup>
+
+## Adding a classroom
+
+<Steps>
+  <Step title="Open the Classrooms module">
+    Navigate to the **Aulas** section from the main menu.
+  </Step>
+  <Step title="Click Agregar">
+    Click **Agregar** in the toolbar. The **Agregar Aula** window opens.
+  </Step>
+  <Step title="Fill in the fields">
+    Enter the **ID**, **Piso**, **Tipo**, and select an **Estado** for the room.
+  </Step>
+  <Step title="Save the record">
+    Confirm the form. The new classroom appears in the table immediately.
+  </Step>
+</Steps>
+
+<Note>
+  The Classrooms module does not enforce duplicate ID checks at the dialog level. Make sure you assign a unique **ID** before saving to avoid ambiguous entries in the table.
+</Note>
+
+## Editing a classroom
+
+<Steps>
+  <Step title="Select a row">
+    Click the classroom you want to update in the data table.
+  </Step>
+  <Step title="Click Editar">
+    Click **Editar** in the toolbar. The **Agregar Aula** window opens pre-filled with the selected room's data.
+  </Step>
+  <Step title="Make your changes">
+    Update any fields — for example, change **Estado** from `Mantenimiento` to `Disponible` once repairs are complete.
+  </Step>
+  <Step title="Save">
+    Confirm the form to apply the changes.
+  </Step>
+</Steps>
+
+<Warning>
+  You must select a row before clicking **Editar**. If no classroom is selected, the edit action does nothing.
+</Warning>
+
+## Deleting a classroom
+
+<Steps>
+  <Step title="Select a row">
+    Click the classroom you want to remove.
+  </Step>
+  <Step title="Click Eliminar">
+    Click **Eliminar** in the toolbar.
+  </Step>
+  <Step title="Confirm the deletion">
+    A dialog asks: **¿Estás seguro de que deseas eliminar esta aula?** Click **Sí** to confirm or **No** to cancel.
+  </Step>
+</Steps>
+
+<Warning>
+  Deleting a classroom is permanent. If the room is referenced by an existing schedule, removing it may leave that schedule without a valid room assignment. Review the **Schedules** module before deleting.
+</Warning>
+
+## Searching and filtering
+
+The toolbar includes a **Filtros** dropdown that appears on hover. Use it to filter the table by any field — for example, show only rooms on a specific floor or only rooms with **Estado** set to `Disponible`. The table updates in real time without affecting the stored data.
+
+<Tip>
+  Filter by `Disponible` before opening the Schedules module to quickly identify which rooms you can assign to a new time slot.
+</Tip>
+
+## Sample records
+
+| ID | Piso | Tipo | Estado |
+|---|---|---|---|
+| ING-101 | 1 | Laboratorio de Redes | Disponible |
+| ING-102 | 1 | Aula de Desarrollo Móvil | Ocupada |
+| ING-103 | 1 | Laboratorio de Cómputo | Mantenimiento |
+| ING-201 | 2 | Aula Teórica | Disponible |

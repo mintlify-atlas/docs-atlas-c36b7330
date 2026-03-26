@@ -1,0 +1,63 @@
+---
+title: Installation
+description: System requirements and instructions for building and running AppAdministrativa on Windows.
+---
+
+AppAdministrativa is a Windows-only WPF desktop application built on .NET 8. It uses a local SQLite database (`horarios.db`) to store institutional resource data, which means there is no server to configure — everything runs on your machine.
+
+<Warning>
+  AppAdministrativa targets `net8.0-windows` and uses WPF, which is a Windows-exclusive UI framework. It cannot be built or run on macOS or Linux.
+</Warning>
+
+## System requirements
+
+| Requirement | Minimum version |
+|---|---|
+| Operating system | Windows 10 or later |
+| .NET SDK | .NET 8 SDK |
+| IDE | Visual Studio 2022 (with .NET desktop development workload) |
+
+<Note>
+  The **.NET desktop development** workload in Visual Studio includes WPF support. If you installed Visual Studio without this workload, re-run the Visual Studio Installer and add it before proceeding.
+</Note>
+
+## Build and run
+
+<Steps>
+  <Step title="Clone or download the repository">
+    Obtain the source code by cloning the repository or downloading and extracting the ZIP archive.
+
+    ```bash
+    git clone <repository-url>
+    ```
+  </Step>
+
+  <Step title="Open the solution in Visual Studio 2022">
+    Launch Visual Studio 2022 and open the project file:
+
+    ```
+    AppAdministrativa.csproj
+    ```
+
+    Visual Studio will restore NuGet packages automatically on first load. The project depends on:
+
+    - `SQLitePCLRaw.core` 3.0.2
+    - `System.Data.SQLite.EF6` 2.0.3
+  </Step>
+
+  <Step title="Build the project">
+    Select **Build > Build Solution** from the menu bar, or press `Ctrl+Shift+B`.
+
+    A successful build compiles the project to a Windows executable (`WinExe`) and copies the `horarios.db` SQLite database file to the output directory.
+  </Step>
+
+  <Step title="Run the application">
+    Press **F5** to start the application with the debugger attached, or **Ctrl+F5** to run without debugging.
+
+    The login window opens maximized and is ready for use.
+  </Step>
+</Steps>
+
+<Note>
+  The `horarios.db` file is configured with `CopyToOutputDirectory` set to `PreserveNewest`, so Visual Studio copies the database to the build output folder automatically. Do not delete or move this file relative to the executable after building.
+</Note>

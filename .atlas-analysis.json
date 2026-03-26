@@ -1,0 +1,80 @@
+{
+  "projectType": "saas",
+  "projectName": "AppAdministrativa",
+  "projectDescription": "A Windows WPF desktop application for managing educational institution resources including teachers, classrooms, schedules, subjects, multimedia, 360-degree videos, and security cameras.",
+  "theme": "almond",
+  "primaryColor": "#3F5C8C",
+  "lightColor": "#DCE4EF",
+  "darkColor": "#1A2530",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Getting Started",
+        "groups": [
+          {
+            "group": "Introduction",
+            "pages": ["introduction", "getting-started/installation", "getting-started/first-login"]
+          },
+          {
+            "group": "Interface Overview",
+            "pages": ["interface/main-window", "interface/navigation-menu"]
+          }
+        ]
+      },
+      {
+        "tab": "Features",
+        "groups": [
+          {
+            "group": "Academic Management",
+            "pages": ["features/professors", "features/classrooms", "features/subjects", "features/schedules"]
+          },
+          {
+            "group": "Projects & Media",
+            "pages": ["features/projects", "features/multimedia", "features/videos-360"]
+          },
+          {
+            "group": "Administration",
+            "pages": ["features/users", "features/cameras"]
+          }
+        ]
+      },
+      {
+        "tab": "Developer Guide",
+        "groups": [
+          {
+            "group": "Architecture",
+            "pages": ["dev/architecture", "dev/data-models"]
+          },
+          {
+            "group": "Contributing",
+            "pages": ["dev/setup", "dev/adding-modules"]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Teacher profile management with photo and audio support",
+    "Classroom catalog with availability status tracking",
+    "Academic subject and schedule management with SQLite persistence",
+    "Project tracking linked to subject codes",
+    "Multimedia content library with file path management",
+    "360-degree video management with multi-angle file support",
+    "Security camera monitoring with IP configuration and connectivity alerts",
+    "User account management with CRUD operations",
+    "Collapsible sidebar navigation with hover-expand interaction",
+    "WPF desktop UI targeting .NET 8 on Windows"
+  ],
+  "publicApiSurface": [
+    "Profesor (Clave, Nombre, Estudios, Investigaciones, Semblanza, Fotografia, Audio)",
+    "FilaAula (ID, Piso, Tipo, Estado)",
+    "FilaHorario (Clave, Tipo, RangoHorario, IDProfesor, IDAula)",
+    "MultimediaItem (ID, NombreProyecto, Ruta, Descripcion)",
+    "Video360Item (ID, IDAula, RutaA, RutaB, RutaC, RutaD)",
+    "Camara (Titulo, IP, Ruta, EstaConectada)",
+    "UsuarioItem (ID, NombreUsuario, Password)",
+    "ProyectoItem (ID, ClaveMateria, Nombre)",
+    "MenuPrincipal.FrameSecundario — inner navigation frame",
+    "AgregarProfesorWindow, AgregarAulaWindow, AgregarHorarioWindow, AgregarMateriaWindow, AgregarMultimediaWindow, AgregarProyectoWindow, AgregarUsuarioWindow, AgregarVideos360Window — modal CRUD dialogs"
+  ]
+}
